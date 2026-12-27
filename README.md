@@ -63,7 +63,7 @@ pip install -r requirements.txt
 cp .env.example .env                               # then add your keys
 ```
 
-1. Create a [Gemini key](https://aistudio.google.com/apikey) and a [Pexels key](https://www.pexels.com/api/).
+1. Create a [Gemini key](https://aistudio.google.com/apikey). A Pexels key is optional and only needed for stock footage.
 2. In the [Google Cloud Console](https://console.cloud.google.com/) enable **YouTube Data API v3**, create an
    OAuth client of type *Desktop app* and save it as `client_secrets.json`.
 3. Sign in and check everything:
@@ -112,8 +112,7 @@ the limit fail; with billing, Google charges for text requests too.
 2. Open *Workers AI > Use REST API*, copy the account ID and create an API token.
 3. Save them as the secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
 
-The tool counts its use and stops before the free allowance ends. If pictures cannot be drawn, the video is made
-with footage and the summary says so. The built-in styles are clearly not realistic. If you choose a photorealistic
+The tool counts its use and stops before the free allowance ends. Set the repository variable `VISUAL_MODE=ai` to require Cloudflare-generated pictures. In this mode, a picture-generation failure stops that video instead of silently switching to stock footage. With `VISUAL_MODE=auto`, the tool can fall back to footage. The built-in styles are clearly not realistic. If you choose a photorealistic
 style, set `DECLARE_SYNTHETIC_MEDIA=true` where
 [YouTube's rules](https://support.google.com/youtube/answer/14328491) require it.
 
@@ -123,7 +122,8 @@ Add these **secrets** under *Settings > Secrets and variables > Actions*:
 
 | Secret | Value |
 |---|---|
-| `GEMINI_API_KEY`, `PEXELS_API_KEY` | Your keys |
+| `GEMINI_API_KEY` | Required: your Gemini key |
+| `PEXELS_API_KEY` | Optional: only for stock footage; not needed with `VISUAL_MODE=ai` |
 | `YOUTUBE_CLIENT_SECRETS` | Contents of `client_secrets.json` |
 | `YOUTUBE_TOKEN` | Contents of `youtube_token.json` |
 | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Optional: free AI pictures |
