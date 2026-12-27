@@ -176,8 +176,12 @@ class Pipeline:
                 return storyboard.Illustrator(self.settings, self.ai, self.images).illustrate(
                     shots, spec, folder, seed, topic), []
             except AIError as exc:
+                if self.settings.visual_mode == "ai":
+                    raise
                 result.warnings.append(f"AI visuals failed, free footage was used: {exc}")
                 logger.warning(result.warnings[-1])
+        if self.settings.visual_mode == "ai":
+            raise AIError("VISUAL_MODE=ai is enabled, but Cloudflare AI pictures are unavailable; no stock footage fallback is configured")
         return self.visuals.fetch(shots, spec, folder)
 
     def _thumbnail(self, video: Path, script: Script, folder: Path, duration: float, result: JobResult) -> Path | None:
